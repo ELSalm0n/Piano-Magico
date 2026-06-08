@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="PianoMagico - Learn piano the magical way! Perfect for beginners with color-coded keys and step-by-step guidance." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1a0533" />
+  <title>PianoMagico ✨ Learn Piano Like Magic</title>
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-512.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     SCREEN: SPLASH
+══════════════════════════════════════════════ -->
+<div id="screen-splash" class="screen active">
+  <div class="splash-bg">
+    <div class="stars-container" id="stars"></div>
+    <div class="splash-content">
+      <div class="logo-area">
+        <div class="logo-icon">🎹</div>
+        <h1 class="logo-title">PianoMagico</h1>
+        <p class="logo-subtitle">Learn piano the magical way ✨</p>
+      </div>
+      <div class="floating-notes">
+        <span class="fnote n1">♪</span>
+        <span class="fnote n2">♫</span>
+        <span class="fnote n3">♩</span>
+        <span class="fnote n4">♬</span>
+        <span class="fnote n5">♪</span>
+      </div>
+      <button class="btn-magic btn-large" onclick="showScreen('screen-who')">
+        ✨ Start Playing!
+      </button>
+      <p class="splash-tagline">No sheet music needed · Just follow the colors 🌈</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SCREEN: WHO IS IT?
+══════════════════════════════════════════════ -->
+<div id="screen-who" class="screen">
+  <div class="screen-header">
+    <button class="btn-back" onclick="showScreen('screen-splash')">← Back</button>
+    <h2>Who's playing? 🎵</h2>
+  </div>
+  <div class="who-cards">
+    <div class="player-card" onclick="selectUser('eliza')" id="card-eliza">
+      <div class="player-avatar" style="background: linear-gradient(135deg, #f472b6, #a855f7)">🌸</div>
+      <div class="player-name">Eliza</div>
+      <div class="player-level" id="level-eliza">Level 1 ⭐</div>
+    </div>
+    <div class="player-card" onclick="selectUser('aislinn')" id="card-aislinn">
+      <div class="player-avatar" style="background: linear-gradient(135deg, #38bdf8, #6366f1)">🦋</div>
+      <div class="player-name">Aislinn</div>
+      <div class="player-level" id="level-aislinn">Level 1 ⭐</div>
+    </div>
+    <div class="player-card" onclick="selectUser('calin')" id="card-calin">
+      <div class="player-avatar" style="background: linear-gradient(135deg, #10b981, #f59e0b)">🎸</div>
+      <div class="player-name">Calin</div>
+      <div class="player-level" id="level-calin">Level 1 ⭐</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SCREEN: HOME
+══════════════════════════════════════════════ -->
+<div id="screen-home" class="screen">
+  <div class="home-header">
+    <div class="home-greeting">
+      <div class="greeting-emoji" id="greeting-emoji">🌸</div>
+      <div class="greeting-text">
+        <span class="greeting-hello">Hello,</span>
+        <span class="greeting-name" id="greeting-name">Eliza</span>
+      </div>
+    </div>
+    <button class="btn-switch" onclick="showScreen('screen-who')" title="Switch Player">🔄</button>
+  </div>
+
+  <!-- XP Bar -->
+  <div class="xp-section">
+    <div class="xp-info">
+      <span class="xp-label">✨ <span id="home-xp">0</span> XP</span>
+      <span class="xp-level">Level <span id="home-level">1</span></span>
+    </div>
+    <div class="xp-bar-bg">
+      <div class="xp-bar-fill" id="xp-bar-fill" style="width: 0%"></div>
+    </div>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon">⭐</div>
+      <div class="stat-value" id="stat-stars">0</div>
+      <div class="stat-label">Stars</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🎵</div>
+      <div class="stat-value" id="stat-songs">0</div>
+      <div class="stat-label">Songs</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🔥</div>
+      <div class="stat-value" id="stat-streak">0</div>
+      <div class="stat-label">Day Streak</div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="section-title">Continue Learning 🎹</div>
+  <div class="quick-actions">
+    <button class="btn-action btn-primary" onclick="showScreen('screen-songs')">
+      <span class="ba-icon">🎵</span>
+      <span class="ba-text">Song Library</span>
+      <span class="ba-arrow">→</span>
+    </button>
+    <button class="btn-action btn-secondary" onclick="showFreePlay()">
+      <span class="ba-icon">🎹</span>
+      <span class="ba-text">Free Play</span>
+      <span class="ba-arrow">→</span>
+    </button>
+  </div>
+
+  <!-- Achievements -->
+  <div class="section-title">Badges 🏆</div>
+  <div class="badges-row" id="badges-row"></div>
+
+  <button class="btn-parents" onclick="showScreen('screen-parents')">👨‍👩‍👧 Parent Dashboard</button>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SCREEN: SONG LIBRARY
+══════════════════════════════════════════════ -->
+<div id="screen-songs" class="screen">
+  <div class="screen-header">
+    <button class="btn-back" onclick="showScreen('screen-home')">← Back</button>
+    <h2>Song Library 🎵</h2>
+  </div>
+  <div class="filter-tabs">
+    <button class="filter-tab active" onclick="filterSongs('all', this)">All ✨</button>
+    <button class="filter-tab" onclick="filterSongs(1, this)">Level 1</button>
+    <button class="filter-tab" onclick="filterSongs(2, this)">Level 2</button>
+    <button class="filter-tab" onclick="filterSongs(3, this)">Level 3</button>
+    <button class="filter-tab tab-disney" onclick="filterSongs('disney', this)">🏰 Disney</button>
+    <button class="filter-tab tab-taylor" onclick="filterSongs('taylor', this)">💌 Taylor Swift</button>
+    <button class="filter-tab tab-rock" onclick="filterSongs('rock', this)">🎸 Rock</button>
+  </div>
+  <div class="songs-grid" id="songs-grid"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SCREEN: SONG DETAIL
+══════════════════════════════════════════════ -->
+<div id="screen-song-detail" class="screen">
+  <div class="screen-header">
+    <button class="btn-back" onclick="showScreen('screen-songs')">← Back</button>
+    <h2 id="detail-title">Song</h2>
+  </div>
+  <div class="song-detail-content">
+    <div class="song-detail-art" id="detail-art"></div>
+    <div class="song-detail-stars" id="detail-stars"></div>
+    <div class="song-detail-info">
+      <div class="detail-badge" id="detail-level-badge"></div>
+      <div class="detail-badge" id="detail-hand-badge"></div>
+    </div>
+    <p class="song-detail-desc" id="detail-desc"></p>
+    <div class="detail-actions">
+      <button class="btn-magic" id="btn-listen" onclick="listenToSong()">
+        🎧 Listen First
+      </button>
+      <button class="btn-magic btn-learn" onclick="startLearnMode()">
+        📖 Learn Step by Step
+      </button>
+      <button class="btn-magic btn-play" onclick="startPracticeMode()">
+        🎹 Free Practice
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SCREEN: LEARN MODE
+══════════════════════════════════════════════ -->
+<div id="screen-learn" class="screen">
+  <div class="learn-header">
+    <button class="btn-back" onclick="showScreen('screen-song-detail')">← Back</button>
+    <div class="learn-title-row">
+      <span id="learn-song-title" class="learn-title">Song Name</span>
+      <span class="learn-phase-badge" id="learn-phase-badge">Phase 1</span>
+    </div>
+    <button class="btn-speed" onclick="toggleSpeed()" id="btn-speed">🐢 Slow</button>
+    <button class="btn-home-piano" onclick="toggleHomePiano()" id="btn-home-piano" title="Home Piano Mode — pauses between notes so you can play on your real piano">
+      🏠 Home
+    </button>
+  </div>
+
+  <!-- Home Piano Mode Banner -->
+  <div class="home-piano-banner hidden" id="home-piano-banner">
+    <span class="hpb-icon">🎹🏠</span>
+    <span class="hpb-text">Home Piano Mode ON — the app will wait for you!</span>
+  </div>
+
+  <!-- Phase Guide -->
+  <div class="phase-banner" id="phase-banner">
+    <div class="phase-icon" id="phase-icon">👂</div>
+    <div class="phase-text">
+      <div class="phase-name" id="phase-name">Listen</div>
+      <div class="phase-desc" id="phase-desc">Listen to the whole melody first</div>
+    </div>
+  </div>
+
+  <!-- Note Indicators -->
+  <div class="note-indicators" id="note-indicators">
+    <div class="current-note-display" id="current-note-display">
+      <div class="cnd-finger" id="cnd-finger">1</div>
+      <div class="cnd-note-big">
+        <div class="cnd-note" id="cnd-note">C</div>
+        <div class="cnd-octave" id="cnd-octave">Octave 4</div>
+      </div>
+      <div class="cnd-right">
+        <div class="cnd-hand" id="cnd-hand">Right Hand 🤚</div>
+        <div class="cnd-hint" id="cnd-hint">Follow the lit key ↓</div>
+      </div>
+    </div>
+    <div class="next-notes-preview" id="next-notes-preview"></div>
+  </div>
+
+  <!-- Home Piano "Got it" Button -->
+  <div class="home-piano-got-it hidden" id="home-piano-got-it">
+    <button class="btn-got-it" onclick="homePianoGoNext()">
+      ✅ Got it! Next note →
+    </button>
+  </div>
+
+  <!-- Piano -->
+  <div class="piano-container" id="piano-container-learn">
+    <div class="piano-wrapper" id="piano-learn"></div>
+  </div>
+
+  <!-- Progress -->
+  <div class="learn-progress">
+    <div class="lp-text">Note <span id="lp-current">1</span> of <span id="lp-total">10</span></div>
+    <div class="lp-bar-bg">
+      <div class="lp-bar-fill" id="lp-bar-fill" style="width: 0%"></div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="learn-controls">
+    <button class="btn-ctrl" onclick="learnPrev()">⬅ Prev</button>
+    <button class="btn-ctrl btn-ctrl-main" onclick="learnPlayCurrent()" id="btn-play-note">▶ Play Note</button>
+    <button class="btn-ctrl" onclick="learnNext()">Next ➡</button>
+  </div>
+  <!-- MIDI Status Bar -->
+  <div class="midi-status-bar midi-disconnected" id="midi-bar-learn">
+    <span class="midi-dot dot-disconnected"></span>
+    <span class="midi-text">No piano connected</span>
+    <button class="midi-connect-btn" onclick="initMIDI()">&#x1F50C; Connect Piano</button>
+  </div>
+
+  <!-- Real-time Note Monitor -->
+  <div class="midi-monitor hidden" id="midi-monitor-learn">
+    <span class="mm-label">🎹 You played:</span>
+    <span class="mm-note">C</span>
+    <span class="mm-feedback"></span>
+  </div>
+
+  <div class="voice-message" id="voice-message"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SCREEN: PRACTICE MODE
+══════════════════════════════════════════════ -->
+<div id="screen-practice" class="screen">
+  <div class="learn-header">
+    <button class="btn-back" onclick="showScreen('screen-song-detail')">← Back</button>
+    <span id="practice-song-title" class="learn-title">Song Name</span>
+    <button class="btn-speed" onclick="togglePracticePlay()" id="btn-practice-play">▶ Play</button>
+  </div>
+
+  <!-- Score -->
+  <div class="practice-score-row">
+    <div class="psr-item">
+      <div class="psr-value" id="pr-score">0</div>
+      <div class="psr-label">Score</div>
+    </div>
+    <div class="psr-item">
+      <div class="psr-value" id="pr-combo">0</div>
+      <div class="psr-label">Combo 🔥</div>
+    </div>
+    <div class="psr-item">
+      <div class="psr-value" id="pr-notes">0</div>
+      <div class="psr-label">Notes</div>
+    </div>
+  </div>
+
+  <!-- Falling Notes Area -->
+  <div class="falling-area" id="falling-area">
+    <div class="falling-canvas" id="falling-canvas"></div>
+    <div class="hit-line"></div>
+  </div>
+
+  <!-- Piano -->
+  <div class="piano-container">
+    <div class="piano-wrapper" id="piano-practice"></div>
+  </div>
+  <!-- MIDI Status Bar -->
+  <div class="midi-status-bar midi-disconnected" id="midi-bar-practice">
+    <span class="midi-dot dot-disconnected"></span>
+    <span class="midi-text">No piano connected</span>
+    <button class="midi-connect-btn" onclick="initMIDI()">&#x1F50C; Connect Piano</button>
+  </div>
+
+  <!-- Real-time Note Monitor -->
+  <div class="midi-monitor hidden" id="midi-monitor-practice">
+    <span class="mm-label">🎹 You played:</span>
+    <span class="mm-note">C</span>
+    <span class="mm-feedback"></span>
+  </div>
+
+  <div class="voice-message" id="voice-message-practice"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SCREEN: FREE PLAY
+══════════════════════════════════════════════ -->
+<div id="screen-freeplay" class="screen">
+  <div class="screen-header">
+    <button class="btn-back" onclick="showScreen('screen-home')">← Back</button>
+    <h2>Free Play 🎹</h2>
+  </div>
+  <div class="freeplay-info">
+    <p>Play any key you want! No rules, just music 🎵</p>
+    <div class="octave-controls">
+      <button class="btn-ctrl" onclick="shiftOctave(-1)">◀ Lower</button>
+      <span id="octave-label">Octave 4</span>
+      <button class="btn-ctrl" onclick="shiftOctave(1)">Higher ▶</button>
+    </div>
+  </div>
+  <!-- MIDI Status + Monitor for Free Play -->
+  <div class="midi-status-bar midi-disconnected" id="midi-bar-freeplay" style="margin: 0 12px 8px;">
+    <span class="midi-dot dot-disconnected"></span>
+    <span class="midi-text">No piano connected</span>
+    <button class="midi-connect-btn" onclick="initMIDI()">&#x1F50C; Connect</button>
+  </div>
+  <div class="piano-container">
+    <div class="piano-wrapper" id="piano-freeplay"></div>
+  </div>
+  <div class="note-played-display" id="note-played-display"></div>
+  <div class="midi-monitor hidden" id="midi-monitor-freeplay">
+    <span class="mm-label">🎹 You played:</span>
+    <span class="mm-note">C</span>
+    <span class="mm-feedback"></span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SCREEN: RESULTS
+══════════════════════════════════════════════ -->
+<div id="screen-results" class="screen">
+  <div class="results-content">
+    <div class="results-confetti" id="results-confetti"></div>
+    <div class="results-emoji" id="results-emoji">🎉</div>
+    <h2 class="results-title" id="results-title">Amazing!</h2>
+    <p class="results-message" id="results-message">You did it!</p>
+
+    <div class="results-stars" id="results-stars"></div>
+
+    <div class="results-stats">
+      <div class="res-stat">
+        <div class="res-stat-val" id="res-xp">+100</div>
+        <div class="res-stat-label">XP Earned</div>
+      </div>
+      <div class="res-stat">
+        <div class="res-stat-val" id="res-correct">10/10</div>
+        <div class="res-stat-label">Notes Hit</div>
+      </div>
+      <div class="res-stat">
+        <div class="res-stat-val" id="res-streak">3</div>
+        <div class="res-stat-label">Best Combo</div>
+      </div>
+    </div>
+
+    <div class="results-badges" id="results-badges"></div>
+
+    <div class="results-actions">
+      <button class="btn-magic" onclick="replaySession()">🔄 Try Again</button>
+      <button class="btn-magic btn-primary" onclick="showScreen('screen-songs')">🎵 More Songs</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SCREEN: PARENTS DASHBOARD
+══════════════════════════════════════════════ -->
+<div id="screen-parents" class="screen">
+  <div class="screen-header">
+    <button class="btn-back" onclick="showScreen('screen-home')">← Back</button>
+    <h2>👨‍👩‍👧 Parent Dashboard</h2>
+  </div>
+  <div class="parents-content" id="parents-content"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     CELEBRATION OVERLAY
+══════════════════════════════════════════════ -->
+<div id="celebration-overlay" class="celebration-overlay hidden">
+  <div class="celebration-content">
+    <div class="celebration-emoji" id="cel-emoji">🎉</div>
+    <div class="celebration-text" id="cel-text">Great job!</div>
+  </div>
+</div>
+
+<!-- Voice Message Toast -->
+<div id="voice-toast" class="voice-toast hidden">
+  <span class="vt-icon">🎤</span>
+  <span id="voice-toast-text"></span>
+</div>
+
+<script src="data.js"></script>
+<script src="audio.js"></script>
+<script src="piano.js"></script>
+<script src="midi.js"></script>
+<script src="learn.js"></script>
+<script src="game.js"></script>
+<script src="app.js"></script>
+
+<!-- Registro del Service Worker para PWA -->
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(reg => console.log('✅ PianoMágico PWA lista! Scope:', reg.scope))
+        .catch(err => console.warn('Service Worker no disponible:', err));
+    });
+  }
+</script>
+</body>
+</html>
